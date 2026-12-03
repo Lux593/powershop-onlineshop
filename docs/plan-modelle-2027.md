@@ -9,6 +9,8 @@ Quelle: https://www.harley-davidson.com/de/de/motorcycles/index.html (Modelljahr
 2. Die 2026er Katalogmodelle bleiben unter „Neufahrzeuge“.
 3. Die Passform der Teile wird einmal komplett aufgefrischt und läuft danach monatlich am 2. um 05:17.
 4. Der Showroom auf der Startseite bekommt einen Chip „2027“.
+5. Der Sprint ist eine eigene Modellfamilie „H-D Sprint“ (wie bei H-D): Kollektion motorraeder-sprint, Menüpunkt und Showroom-Chip
+   vor Sport, in der Familien-Reihenfolge an erster Stelle, Filterwert in bike.modellfamilien.
 
 ## Ausgangslage (geprüft am 03.12.)
 
@@ -94,7 +96,8 @@ Einordnung nach den H-D-Gruppen, beim Import gegen die Index-Seite geprüft:
 | Baureihe | 2027er Modelle | danach im Shop |
 |---|---|---|
 | Cruiser | Breakout, Deadwood, Fat Boy, Heritage Classic, Low Rider S, Low Rider ST, Street Bob, Super Glide | 22 |
-| Sport | Sportster S (+ Sprint 440, schon da) | 6 |
+| H-D Sprint | Sprint 440 (schon da; seit 03.12. eigene Familie wie bei H-D, vorher Sport) | 1 |
+| Sport | Sportster S | 5 |
 | Grand American Touring | Road Glide, Road Glide Limited, Road Glide ST, Road King ST, Street Glide, Street Glide Limited, Street Glide ST, CVO Road Glide, CVO Road Glide ST, CVO Street Glide Limited, CVO Street Glide ST | 22 |
 | Adventure Touring | Pan America 1250 Special, ST, Limited | 6 |
 | Trike | Road Glide 3, Street Glide 3 Limited, CVO Street Glide 3 Limited | 7 |
