@@ -122,14 +122,15 @@
                 {%- if block.settings.show_cookie_settings -%}
                   <li><button type="button" data-cookie-settings>Cookie-Einstellungen</button></li>
                 {%- endif -%}
+                {%- comment -%}
+                  Widerrufsfunktion (§ 356a BGB): ständig verfügbar auf jeder Seite. Seit 03.12. auf Lucas Wunsch ein normaler Listeneintrag
+                  unter den Cookie-Einstellungen, gleiches Aussehen wie die anderen Links (vorher orange umrandeter Knopf unter der Spalte).
+                  Ziel ist die Seite „Vertrag widerrufen“ (Vorlage page.widerruf, sections/withdrawal.liquid).
+                {%- endcomment -%}
+                {%- if block.settings.show_withdrawal -%}
+                  <li><a href="{{ routes.root_url }}pages/widerruf">Vertrag widerrufen</a></li>
+                {%- endif -%}
               </ul>
-              {%- comment -%}
-                Widerrufsfunktion (§ 356a BGB): ständig verfügbar, gut lesbar und hervorgehoben, darum als Knopf unter der Spalte.
-                Ziel ist die Seite „Vertrag widerrufen“ (Vorlage page.widerruf, sections/withdrawal.liquid).
-              {%- endcomment -%}
-              {%- if block.settings.show_withdrawal -%}
-                <a class="footer__withdraw" href="{{ routes.root_url }}pages/widerruf">Vertrag widerrufen</a>
-              {%- endif -%}
             </div>
           {%- endif -%}
         {%- when 'social' -%}
@@ -181,8 +182,8 @@
             {%- endif %} · <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
           {%- endfor -%}
         {%- endif -%}
-        {%- if footer_withdrawal %} · <a class="footer__withdraw-inline" href="{{ routes.root_url }}pages/widerruf">Vertrag widerrufen</a>{% endif -%}
         {%- if footer_cookie_settings %} · <button type="button" data-cookie-settings>Cookie-Einstellungen</button>{% endif -%}
+        {%- if footer_withdrawal %} · <a href="{{ routes.root_url }}pages/widerruf">Vertrag widerrufen</a>{% endif -%}
         {%- if footer_size_guide %} · <button type="button" data-open="sizeguide">Größentabelle</button>{% endif -%}
       </p>
     </div>
@@ -209,7 +210,7 @@
         { "type": "link_list", "id": "menu", "label": "Menü" },
         { "type": "checkbox", "id": "show_size_guide", "label": "Link zur Größentabelle anhängen", "default": false },
         { "type": "checkbox", "id": "show_cookie_settings", "label": "Link zu den Cookie-Einstellungen anhängen", "default": false },
-        { "type": "checkbox", "id": "show_withdrawal", "label": "Knopf „Vertrag widerrufen“ anhängen", "default": false, "info": "Pflicht seit 19.06.2026 (§ 356a BGB): muss auf jeder Seite erreichbar sein. Führt zur Seite /pages/widerruf." }
+        { "type": "checkbox", "id": "show_withdrawal", "label": "Link „Vertrag widerrufen“ anhängen", "default": false, "info": "Pflicht seit 19.06.2026 (§ 356a BGB): muss auf jeder Seite erreichbar sein. Führt zur Seite /pages/widerruf." }
       ]
     },
     {
