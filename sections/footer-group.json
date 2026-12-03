@@ -5,12 +5,43 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "company": { "type": "links", "settings": { "title": "Power Shop", "menu": "footer" } },
-        "service": { "type": "links", "settings": { "title": "Kundenservice", "menu": "customer-service", "show_size_guide": true } },
-        "legal": { "type": "links", "settings": { "title": "Rechtliches", "menu": "legal", "show_cookie_settings": true, "show_withdrawal": true } },
-        "social": { "type": "social", "settings": { "title": "Folge uns" } }
+        "company": {
+          "type": "links",
+          "settings": {
+            "title": "Power Shop",
+            "menu": "footer"
+          }
+        },
+        "service": {
+          "type": "links",
+          "settings": {
+            "title": "Kundenservice",
+            "menu": "customer-service",
+            "show_size_guide": true
+          }
+        },
+        "legal": {
+          "type": "links",
+          "settings": {
+            "title": "Rechtliches",
+            "menu": "legal",
+            "show_cookie_settings": true,
+            "show_withdrawal": true
+          }
+        },
+        "social": {
+          "type": "social",
+          "settings": {
+            "title": "Folge uns"
+          }
+        }
       },
-      "block_order": ["company", "service", "legal", "social"],
+      "block_order": [
+        "company",
+        "service",
+        "legal",
+        "social"
+      ],
       "settings": {
         "show_newsletter": true,
         "news_heading": "{rabatt} % auf deine erste Bestellung",
@@ -19,5 +50,7 @@
       }
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer"
+  ]
 }
