@@ -108,6 +108,7 @@
     "showroom": {
       "type": "showroom",
       "blocks": {
+        "modelljahr_2027": { "type": "category", "settings": { "collection": "motorraeder-2027", "label": "2027" } },
         "sport": { "type": "category", "settings": { "collection": "motorraeder-sport", "label": "" } },
         "cruiser": { "type": "category", "settings": { "collection": "motorraeder-cruiser", "label": "" } },
         "touring": { "type": "category", "settings": { "collection": "motorraeder-touring", "label": "" } },
@@ -115,7 +116,7 @@
         "trike": { "type": "category", "settings": { "collection": "motorraeder-trike", "label": "" } },
         "cvo": { "type": "category", "settings": { "collection": "motorraeder-cvo", "label": "" } }
       },
-      "block_order": ["sport", "cruiser", "touring", "adventure", "trike", "cvo"],
+      "block_order": ["modelljahr_2027", "sport", "cruiser", "touring", "adventure", "trike", "cvo"],
       "settings": {
         "heading": "Bikes im Showroom",
         "collection": "motorraeder"

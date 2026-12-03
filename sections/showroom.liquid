@@ -1,10 +1,19 @@
+{%- comment -%}
+  Alle Fahrzeuge der Kollektion: Ohne paginate liefert Shopify höchstens 50, mit paginate bis 250 (seit Dezember 2026 sind es mehr
+  als 50, Modelljahr 2027). Die Startseite hat sonst kein paginate; ?page=2 würde den Showroom leeren, das nutzt hier niemand.
+{%- endcomment -%}
+{%- if section.settings.collection != blank -%}
+  {%- paginate section.settings.collection.products by 250 -%}
+    {%- assign bikes = section.settings.collection.products | sort_natural: 'title' -%}
+  {%- endpaginate -%}
+{%- endif -%}
 {%- liquid
   assign rail_id = 'showroom-rail-' | append: section.id
   comment
     Reihenfolge wie die Sortierung „Modellfamilie“ der Motorrad-Kollektionen (seit 16.11.): Familie, darin Preis aufsteigend, dann
-    A–Z (snippets/bike-order.liquid). Die Kollektion steht im Admin auf „Manuell“, ihre eigene Reihenfolge spielt hier keine Rolle.
+    A–Z, Bikes ohne Preis am Ende ihrer Familie (snippets/bike-order.liquid). Die Kollektion steht im Admin auf „Manuell“, ihre
+    eigene Reihenfolge spielt hier keine Rolle.
   endcomment
-  assign bikes = section.settings.collection.products | sort_natural: 'title'
   capture bike_order
     render 'bike-order', products: bikes
   endcapture
@@ -16,7 +25,7 @@
     American Touring und CVO). Ein Chip erscheint nur für Kategorien mit mindestens einem Fahrzeug im Showroom.
     Der Umschalter Neu / Gebraucht blendet Karten per CSS aus (assets/theme.css), die Kategorie per hidden aus
     assets/sections.js. Alles außer „neu“ (gebraucht, Demo-Bike) gehört zur zweiten Gruppe, wie im Umschalter.
-    Gezeigt werden alle Fahrzeuge der Kollektion (Shopify liefert hier höchstens 50), damit jede Kategorie vollständig ist.
+    Gezeigt werden alle Fahrzeuge der Kollektion (bis 250, siehe paginate oben), damit jede Kategorie vollständig ist.
   endcomment
   assign new_count = 0
   assign used_count = 0

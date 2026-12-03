@@ -59,6 +59,9 @@
     diese Sortierung als „Modellfamilie“ (results-toolbar.liquid) und ordnet selbst: Familie, darin Preis aufsteigend, dann A–Z
     (snippets/bike-order.liquid). Dafür braucht Liquid alle Treffer auf einmal; ohne paginate liefert Shopify höchstens 50. Mit mehr
     Treffern gilt die manuelle Reihenfolge aus dem Admin. Die Seiten (12 pro Seite) schneidet die Schleife unten selbst zu.
+    „Preis aufsteigend“ (seit Dezember 2026): Bikes ohne Preis (Preis 0, „Preis auf Anfrage“) stünden bei Shopify vorn, sie kommen
+    ans Ende, der Rest bleibt in Shopifys Reihenfolge. Auch das geht nur bis 50 Treffer.
+    bikes_all ist in beiden Fällen eine feste Liste (Filter vor paginate): collection.products selbst wäre in paginate nur die Seite.
   endcomment
   assign family_sort = false
   if is_bikes and collection_empty == false
@@ -70,6 +73,20 @@
         render 'bike-order', products: bikes_all
       endcapture
       assign bike_order = bike_order | strip | split: ','
+    elsif current_sort == 'price-ascending' and collection.products_count <= 50
+      assign family_sort = true
+      assign empty_list = '' | split: ','
+      assign bikes_all = collection.products | concat: empty_list
+      assign order_priced = ''
+      assign order_on_request = ''
+      for p in bikes_all
+        if p.price == 0
+          assign order_on_request = order_on_request | append: ',' | append: forloop.index0
+        else
+          assign order_priced = order_priced | append: ',' | append: forloop.index0
+        endif
+      endfor
+      assign bike_order = order_priced | append: order_on_request | remove_first: ',' | split: ','
     endif
   endif
 -%}
@@ -157,7 +174,7 @@
         {%- if collection.products.size > 0 -%}
           <div class="product-grid{% if is_bikes %} product-grid--bikes{% endif %}" data-grid data-cols="{{ default_cols }}">
             {%- if family_sort -%}
-              {%- comment -%} Sortierung „Modellfamilie“: aktuelle Seite aus der ganzen, im Theme sortierten Liste (siehe oben) {%- endcomment -%}
+              {%- comment -%} Sortierung „Modellfamilie“ oder „Preis aufsteigend“: aktuelle Seite aus der ganzen, im Theme sortierten Liste (siehe oben) {%- endcomment -%}
               {%- for pos in bike_order limit: paginate.page_size offset: paginate.current_offset -%}
                 {%- assign i = pos | plus: 0 -%}
                 {%- assign bike = bikes_all[i] -%}

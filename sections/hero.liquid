@@ -152,7 +152,9 @@
               assign price_text = block.settings.price_text
               if price_text == blank and bike != blank
                 assign price_text = bike.price | money_without_trailing_zeros
-                if bike.metafields.bike.ab_preis.value
+                if bike.price == 0
+                  assign price_text = 'Preis auf Anfrage'
+                elsif bike.metafields.bike.ab_preis.value
                   assign price_text = 'ab ' | append: price_text
                 endif
               endif

@@ -66,6 +66,17 @@
   {%- endfor -%}
 {%- endunless -%}
 
+{%- liquid
+  comment
+    Motorräder laufen immer über die Anfrage, nie über den Warenkorb. Modelle ohne Preis (Preis 0, „Preis auf Anfrage“) haben
+    Bestandsführung mit Bestand 0, damit die Warenkorb-API sie nicht annimmt. Für die Auswahl (Farbe, Räder) gelten alle
+    Varianten eines Motorrads trotzdem als wählbar, sonst wären die Räder-Chips durchgestrichen und gesperrt (product.js).
+  endcomment
+  assign all_selectable = false
+  if product.type == 'Motorrad' or product.template_suffix == 'motorrad'
+    assign all_selectable = true
+  endif
+-%}
 <script type="application/json" data-product-json>
   {
     "url": {{ product.url | json }},
@@ -75,7 +86,7 @@
         {
           "id": {{ v.id }},
           "options": {{ v.options | json }},
-          "available": {{ v.available | json }},
+          "available": {% if all_selectable %}true{% else %}{{ v.available | json }}{% endif %},
           "stock": {% if v.inventory_management == 'shopify' and v.inventory_quantity > 0 %}true{% else %}false{% endif %},
           "image": {{ v.featured_image.id | default: 0 | json }},
           "thumb": {% if thumb %}{{ thumb | image_url: width: 176 | json }}{% else %}null{% endif %}

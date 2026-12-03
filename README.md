@@ -143,7 +143,15 @@ die Motorrad-Kollektionen (Standard-Sortierung „Modellfamilie“, im Menü „
 Startseite. Die Reihenfolge der Familien steht in den Theme-Einstellungen unter **Motorräder** (heute Sport, Cruiser, Grand American Touring,
 Adventure Touring, Trike). Dafür stehen die Motorrad-Kollektionen im Admin auf Sortierung **„Manuell“**: Das Theme zeigt diese Sortierung als
 „Modellfamilie“ und sortiert selbst (`snippets/bike-order.liquid`); eine neue Motorrad-Kollektion braucht ebenfalls „Manuell“ und die Vorlage
-`collection.motorrad`. Grenze: bis 50 Motorräder je Kollektion bzw. Filterergebnis, darüber gilt die manuelle Reihenfolge aus dem Admin.
+`collection.motorrad`. Grenze: bis 50 Motorräder je Kollektion bzw. Filterergebnis, darüber gilt die manuelle Reihenfolge aus dem Admin
+(seit Dezember 2026 betrifft das „Motorräder“ und „Neufahrzeuge“; der Showroom liest per paginate bis 250).
+
+**Preis auf Anfrage** (seit Dezember 2026, Modelljahr 2027): Ein Motorrad mit Preis 0 zeigt überall „Preis auf Anfrage“ statt „0 €“
+(Karte, Produktseite, Kaufleiste, Suche, Hero), steht in „Modellfamilie“ am Ende seiner Familie und bei „Preis aufsteigend“ am Ende
+(bis 50 Treffer), und die Produktdaten für Suchmaschinen (JSON-LD, og:price) entfallen. Seine Varianten haben Bestandsführung mit Bestand 0,
+damit die Warenkorb-API keine Gratis-Bestellung annimmt; die Auswahl von Farbe und Rädern bleibt trotzdem frei (`snippets/pdp-options.liquid`).
+Sobald ein Preis eingetragen ist, gilt wieder die normale Anzeige. Die Kollektion **Neue Modelle 2027** (`motorraeder-2027`) ist automatisch
+(Typ Motorrad, Tags `modelljahr:2027` und `motorrad:neu`) und im Showroom der erste Chip („2027“).
 
 Die Rechtslinks im Footer kommen aus den Shopify-Menüs `footer`, `customer-service` und `legal`: **vor dem Livegang im Admin anlegen**.
 Fehlt ein Rechtstext dort, verlinkt der Footer ersatzweise die Richtlinien aus Einstellungen > Richtlinien (Schalter im Footer-Abschnitt).

@@ -47,7 +47,9 @@
                 {%- if sku != blank %}Art.-Nr. {{ sku | escape }}{% endif -%}
                 {%- if product.type != blank or sku != blank %}<span class="search__sep"> · </span>{% endif -%}
                 <span class="search__price">
-                  {%- if product.type == 'Motorrad' -%}
+                  {%- if product.type == 'Motorrad' and product.price == 0 -%}
+                    Preis auf Anfrage
+                  {%- elsif product.type == 'Motorrad' -%}
                     ab {{ product.price | money_without_trailing_zeros }}
                   {%- else -%}
                     {{ product.price | money }}

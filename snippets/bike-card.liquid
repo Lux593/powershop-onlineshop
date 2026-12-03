@@ -144,11 +144,17 @@
       </li>
     </ul>
     <div class="bcard__price">
-      <strong>{% if from_price %}ab {% endif %}{{ product.price | money_without_trailing_zeros }}</strong>
-      <span class="caption muted">
-        {%- if from_price %}Ab-Preis · {% elsif zustand == 'neu' %}Gesamtpreis inkl. Überführung · {% endif -%}
-        {%- if tax == '25a' %}MwSt. nicht ausweisbar (Differenzbesteuerung § 25a UStG){% else %}inkl. 19 % MwSt.{% endif -%}
-      </span>
+      {%- if product.price == 0 -%}
+        {%- comment -%} Preis 0 = noch kein Preis veröffentlicht (z. B. neues Modelljahr): „Preis auf Anfrage“ statt „0 €“ {%- endcomment -%}
+        <strong>Preis auf Anfrage</strong>
+        <span class="caption muted">Wir nennen dir den Preis gern persönlich</span>
+      {%- else -%}
+        <strong>{% if from_price %}ab {% endif %}{{ product.price | money_without_trailing_zeros }}</strong>
+        <span class="caption muted">
+          {%- if from_price %}Ab-Preis · {% elsif zustand == 'neu' %}Gesamtpreis inkl. Überführung · {% endif -%}
+          {%- if tax == '25a' %}MwSt. nicht ausweisbar (Differenzbesteuerung § 25a UStG){% else %}inkl. 19 % MwSt.{% endif -%}
+        </span>
+      {%- endif -%}
     </div>
     <div class="bcard__actions">
       {%- comment -%} Der Name beginnt mit dem sichtbaren Text (2.5.3) und nennt das Modell: in der Linkliste sind die Karten sonst nicht zu unterscheiden (2.4.4) {%- endcomment -%}

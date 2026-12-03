@@ -43,7 +43,8 @@
 <div class="sticky-buy on-dark" data-sticky-buy>
   <div class="sticky-buy__price" data-pdp-dynamic="sticky-price">
     <p class="price" data-price>
-      <span class="price__now">{% if show_from %}ab {% endif %}{% if short_price %}{{ v.price | money_without_trailing_zeros }}{% else %}{{ v.price | money }}{% endif %}</span>
+      {%- comment -%} Preis 0 bei einem Artikel auf Anfrage (z. B. neues Modelljahr ohne Preisliste): kein „0 €“ {%- endcomment -%}
+      <span class="price__now">{% if v.price == 0 and on_request == 'true' %}Preis auf Anfrage{% else %}{% if show_from %}ab {% endif %}{% if short_price %}{{ v.price | money_without_trailing_zeros }}{% else %}{{ v.price | money }}{% endif %}{% endif %}</span>
       {%- if v.unit_price_measurement -%}
         <span class="price__unit">({{ v.unit_price | money }} / {{ v.unit_price_measurement.reference_value }} {{ v.unit_price_measurement.reference_unit }})</span>
       {%- endif -%}

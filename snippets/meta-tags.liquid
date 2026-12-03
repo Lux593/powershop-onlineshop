@@ -57,7 +57,11 @@
   >
 {%- endif -%}
 
-{%- if request.page_type == 'product' -%}
+{%- comment -%}
+  Ohne Preis (Preis 0, „Preis auf Anfrage“, z. B. neues Modelljahr) entfallen die Produktdaten für Suchmaschinen und der
+  og-Preis: Google würde sonst „0,00 €“ als Angebot zeigen.
+{%- endcomment -%}
+{%- if request.page_type == 'product' and product.price > 0 -%}
   <script type="application/ld+json">
     {{ product | structured_data }}
   </script>
