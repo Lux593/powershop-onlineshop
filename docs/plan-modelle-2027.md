@@ -190,9 +190,13 @@ Danach: Motorräder 64, Neufahrzeuge 52, Neue Modelle 2027: 27.
 
 ## Später: Preise nachtragen
 
-1. Preise je Variante setzen.
-2. Bestandsführung wieder aus.
-3. Preis-Hinweis und SEO-Beschreibung auf den UVP-Text der 2026er umstellen.
+Seit 03.12.2026 gilt der Gesamtpreis (docs/plan-gesamtpreise.md):
+
+1. Preis je Variante = UVP + Transport- und Aufbaupauschale (650 €, die 3 Trikes 1.260 €; `hdmodel.TRANSPORTPAUSCHALE`).
+2. Metafeld `bike.transportpauschale` setzen (650 bzw. 1260). Erst damit zeigt das Theme „Gesamtpreis inkl. Transport und Aufbau“.
+3. Preis-Hinweis = `hdmodel.PREIS_HINWEIS_GESAMTPREIS`, SEO „Ab X € inkl. Transport & Aufbau.“ (X = günstigste Variante mit Pauschale).
+4. Bestandsführung bleibt aus, die Kaufsperre (requiresSellingPlan) bleibt.
+5. Danach `pauschale_check.py` und `reorder.py` für motorraeder und motorraeder-neu.
 
 Das Theme zeigt den Preis dann von selbst.
 

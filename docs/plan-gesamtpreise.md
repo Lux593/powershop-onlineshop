@@ -8,6 +8,20 @@ Pflichtkosten gibt es aktuell nicht. Dann muss der angezeigte Preis die Pauschal
 daneben reicht nicht. Die UVP darf zusätzlich genannt werden, solange der Gesamtpreis der hervorgehobene Preis ist.
 Das ist eine sorgfältige Einschätzung, keine Rechtsberatung.
 
+## Stand: umgesetzt am 03.12.2026
+
+- Theme (Commit 0f872c6): Produktseite, mobile Kaufleiste, Karten, Hero und Suchvorschläge zeigen bei Bikes mit
+  `bike.transportpauschale` den Gesamtpreis; auf der Produktseite darunter „UVP 32.900 € + 650 € Transport und Aufbau“ bzw.
+  „Fahrzeug … + 650 €“. Bei diesen Bikes heißt es unter „Standort & Übergabe“ nur noch „Die Zulassung übernehmen wir auf Wunsch.“
+- Shop-Daten: 32 Bikes (24 Katalog, 2 Lager-Neufahrzeuge, 6 Demo-Bikes, 154 Varianten) auf Preis + Pauschale, Metafeld,
+  Preis-Hinweis, Beschreibungsblock und SEO neu. Sprint 440: „Basisfarbe (6.350 € inkl. Transport und Aufbau)“. Gebrauchte und
+  2027er unverändert. Gegen die Sicherung geprüft: alle Preise = alt + Pauschale, die übrigen 32 Bikes unverändert.
+- Sicherung `sicherungen/preise-vor-gesamtpreis-2026-12-03.json`, Skripte `sicherungen/skripte-modelle-2027/gesamtpreis.py`
+  (backup/dry/apply/restore) und `pauschale_check.py` (prüft die Regel).
+- Reihenfolge motorraeder und motorraeder-neu: stimmte schon.
+- Hinweis: Den Preis-Hinweis (Metafeld und Beschreibungsblock) zeigt die Bike-Produktseite nicht an, er steht nur in den Daten.
+- Die Demo-Street-Glide nennt in der Beschreibung „Neupreis: 35.830 €“ (alter UVP ohne Pauschale), bewusst unverändert.
+
 ## Empfehlung in einem Satz
 
 Die Variantenpreise in Shopify auf **UVP + Pauschale** setzen. Dann stimmen Hero, Showroom, Bike-Karten, Produktseite,
