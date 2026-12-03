@@ -142,6 +142,7 @@
     assign family = product.metafields.bike.modellfamilie.value
     assign tax = product.metafields.bike.besteuerung.value
     assign from_price = product.metafields.bike.ab_preis.value
+    assign fee = product.metafields.bike.transportpauschale.value
     assign fzg_nr = product.metafields.bike.fahrzeugnummer.value
     assign hu = product.metafields.bike.hu_bis.value
     assign owners = product.metafields.bike.vorbesitzer.value
@@ -240,10 +241,25 @@
               {%- comment -%} Preis 0 = noch kein Preis veröffentlicht (z. B. neues Modelljahr): „Preis auf Anfrage“ statt „0 €“ {%- endcomment -%}
               <strong>Preis auf Anfrage</strong>
               <p>{% if is_new_bike and year != blank %}Die Preise für das Modelljahr {{ year }} nennen wir dir gern persönlich.{% else %}Den Preis nennen wir dir gern persönlich.{% endif %}</p>
+            {%- elsif fee > 0 -%}
+              {%- comment -%}
+                Gesamtpreis (docs/plan-gesamtpreise.md, 03.12.2026): Der Preis enthält die Transport- und Aufbaupauschale
+                (bike.transportpauschale, Euro), die jeder Käufer eines Neu- oder Demo-Bikes zahlt. Darunter klein, woraus er besteht:
+                UVP von Harley-Davidson (Katalog-Bikes) bzw. Fahrzeugpreis, plus Pauschale. Kein „ab“: Die Seite zeigt immer eine
+                gewählte Variante (ohne Auswahl ist die erste vorausgewählt), der Block lädt beim Wechsel neu.
+              {%- endcomment -%}
+              {%- assign fee_cents = fee | times: 100 -%}
+              {%- assign base_cents = current_variant.price | minus: fee_cents -%}
+              <strong>{{ current_variant.price | money_without_trailing_zeros }}</strong>
+              <p>
+                {%- if tax == '25a' %}Gesamtpreis inkl. Transport und Aufbau · MwSt. nicht ausweisbar (Differenzbesteuerung § 25a UStG){% else %}Gesamtpreis inkl. 19 % MwSt., Transport und Aufbau{% endif -%}
+                {%- unless is_new_bike %} · zzgl. Zulassung{% endunless -%}
+              </p>
+              <p>{% if from_price %}UVP{% else %}Fahrzeug{% endif %} {{ base_cents | money_without_trailing_zeros }} + {{ fee_cents | money_without_trailing_zeros }} Transport und Aufbau</p>
             {%- else -%}
               <strong>{% if from_price %}ab {% endif %}{{ current_variant.price | money_without_trailing_zeros }}</strong>
               <p>
-                {%- if from_price %}Ab-Preis laut Harley-Davidson · {% elsif is_new_bike %}Gesamtpreis inkl. Überführung und Nebenkosten · {% endif -%}
+                {%- if from_price %}Ab-Preis laut Harley-Davidson · {% endif -%}
                 {%- if tax == '25a' %}MwSt. nicht ausweisbar (Differenzbesteuerung § 25a UStG){% else %}inkl. 19 % MwSt.{% endif -%}
                 {%- if is_new_bike == false and from_price != true %} · zzgl. Zulassung{% endif -%}
               </p>
@@ -316,22 +332,33 @@
           {% render 'accordion', title: 'Finanzierung', body: finance_body %}
 
           {%- capture place_body -%}
-            <p>Besichtigung und Probefahrt im Power Shop{% if settings.address != blank %}, {{ settings.address | escape | newline_to_br }}{% endif %}. Der Kaufvertrag wird bei uns vor Ort abgeschlossen. Zulassung und Überführung übernehmen wir auf Wunsch.</p>
+            <p>Besichtigung und Probefahrt im Power Shop{% if settings.address != blank %}, {{ settings.address | escape | newline_to_br }}{% endif %}. Der Kaufvertrag wird bei uns vor Ort abgeschlossen. {% if fee > 0 %}Die Zulassung übernehmen wir auf Wunsch.{% else %}Zulassung und Überführung übernehmen wir auf Wunsch.{% endif %}</p>
           {%- endcapture -%}
           {% render 'accordion', title: 'Standort & Übergabe', body: place_body %}
         </div>
 
       </div>
       {%- liquid
+        assign sticky_from = from_price
+        assign sticky_fixed = false
         if current_variant.price == 0
           assign sticky_note = 'Wir nennen dir den Preis gern'
+        elsif fee > 0
+          # Gesamtpreis: dieselbe Variante wie oben, ohne „ab“
+          assign sticky_from = false
+          assign sticky_fixed = true
+          if tax == '25a'
+            assign sticky_note = 'inkl. Transport und Aufbau, MwSt. nicht ausweisbar'
+          else
+            assign sticky_note = 'inkl. MwSt., Transport und Aufbau'
+          endif
         elsif tax == '25a'
           assign sticky_note = 'MwSt. nicht ausweisbar (§ 25a UStG)'
         else
           assign sticky_note = 'inkl. 19 % MwSt.'
         endif
       -%}
-      {%- render 'pdp-sticky-buy', product: product, contact_anchor: 'kontakt', topic: 'kauf', note: sticky_note, from: from_price, short_price: true -%}{%- comment -%} mobile Leiste {%- endcomment -%}
+      {%- render 'pdp-sticky-buy', product: product, contact_anchor: 'kontakt', topic: 'kauf', note: sticky_note, from: sticky_from, fixed: sticky_fixed, short_price: true -%}{%- comment -%} mobile Leiste {%- endcomment -%}
 
       {%- if app_blocks_html != blank -%}
         <section class="section--tight">{{ app_blocks_html }}</section>

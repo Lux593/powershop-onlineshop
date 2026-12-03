@@ -50,7 +50,7 @@
                   {%- if product.type == 'Motorrad' and product.price == 0 -%}
                     Preis auf Anfrage
                   {%- elsif product.type == 'Motorrad' -%}
-                    ab {{ product.price | money_without_trailing_zeros }}
+                    {% if product.price_varies %}ab {% endif %}{{ product.price | money_without_trailing_zeros }}
                   {%- else -%}
                     {{ product.price | money }}
                   {%- endif -%}

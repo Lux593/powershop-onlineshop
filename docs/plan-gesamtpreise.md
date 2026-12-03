@@ -41,7 +41,7 @@ Bewusst nicht gewählt: nur die Anzeige im Theme hochrechnen. Dann würden Sorti
   - Suchvorschläge (`sections/predictive-search.liquid`): „ab {Preis}“ bei **jedem** Motorrad, auch bei Gebrauchten mit Festpreis
 - **Ebenfalls betroffen (Lucas Antwort 03.12.): 8 Bikes mit Festpreis**, je eine Variante, alle mit 19 % MwSt.:
 
-  | Art | Bike | Preis heute | + Pauschale (Annahme 650 €, Trike 1.260 €) |
+  | Art | Bike | Preis heute | + Pauschale (650 €, Trike 1.260 €) |
   |---|---|---|---|
   | Lager-Neufahrzeug | Fat Bob 114 2024 | 20.900 € | 21.550 € |
   | Lager-Neufahrzeug | Low Rider S 2026 | 24.000 € | 24.650 € |
@@ -55,9 +55,9 @@ Bewusst nicht gewählt: nur die Anzeige im Theme hochrechnen. Dann würden Sorti
   Ihr Preis-Hinweis heute: „Preis inkl. 19 % MwSt. (…) Den verbindlichen Endpreis inklusive aller Nebenkosten erhältst Du bei
   uns im Power Shop.“ SEO: „… Preis: 26.400 €. Jetzt Probefahrt anfragen.“ Die Demo-Bike-Beschreibung der Street Glide
   nennt „Neupreis: 35.830 €“ (bleibt, ist kein Verkaufspreis).
-- **Noch offen: 6 Gebrauchte** (Frage 7): Breakout 114 2020 (19.999 €), Breakout 117 2025 (29.000 €), Dyna Fat Bob 2012
+- **Nicht betroffen: 6 Gebrauchte** (Frage 7, Luca 03.12.: nur Neu- und Demo-Bikes): Breakout 114 2020 (19.999 €), Breakout 117 2025 (29.000 €), Dyna Fat Bob 2012
   (14.000 €), Dyna Low Rider 2007 (10.900 €), Sport Glide 2025 (19.000 €), Ultra Limited 2019 (18.499 €, „Verkauf im
-  Kundenauftrag“, Beschreibung nennt „12.000 €“ für Zubehör). Gleiche Texte wie bei den Demo-Bikes.
+  Kundenauftrag“, Beschreibung nennt „12.000 €“ für Zubehör). Preise und Texte bleiben, wie sie sind.
 - **Heute falsch beschriftet:** Die 2 Lager-Neufahrzeuge zeigen auf der Produktseite „Gesamtpreis inkl. Überführung und
   Nebenkosten“ und auf Karten „Gesamtpreis inkl. Überführung“, obwohl die Pauschale nicht drin ist. Schritt 3 behebt das.
   Demo-Bikes und Gebrauchte zeigen „inkl. 19 % MwSt. · zzgl. Zulassung“ ohne Pauschale.
@@ -81,12 +81,10 @@ Bewusst nicht gewählt: nur die Anzeige im Theme hochrechnen. Dann würden Sorti
    Alle 64 Motorräder haben „requiresSellingPlan“ ohne Verkaufsplan: Warenkorb-Schnittstelle und Kassen-Links lehnen sie ab (422),
    die Bikes bleiben „verfügbar“. Eine Sperre über Bestand 0 hätte sie in der Suche ans Ende geschoben. Sicherung:
    `sicherungen/bikes-vor-kaufsperre-2026-12-03.json`.
-7. **Gebrauchte** (6, darunter die Ultra Limited im Kundenauftrag): Gilt „jeder Bike-Kauf“ auch hier? Wörtlich ja, gefragt
-   hatte ich aber nur nach Lager- und Demo-Bikes. Bei der Ultra Limited verkauft der Power Shop im Auftrag eines Kunden,
-   dort könnte es anders geregelt sein.
-8. **Betrag und Name bei Lager-, Demo- und Gebraucht-Bikes:** auch 650 € (Trike Road Glide 3 Demo 1.260 €)? Und heißt sie
-   dort auch „Transport- und Aufbaupauschale“? Bei Bikes, die schon im Laden stehen, passt der Name nicht ganz. Der Text auf
-   der Seite sollte den Namen nennen, den auch die Rechnung nutzt.
+7. ~~Gebrauchte auch?~~ **Beantwortet 03.12.:** nein, nur Neu- und Demo-Bikes. Die 6 Gebrauchten bleiben unverändert.
+8. **Betrag und Name bei Lager- und Demo-Bikes:** Umgesetzt nach Lucas Satz „die Pauschale fällt bei jedem Bike-Kauf an“:
+   dieselbe Transport- und Aufbaupauschale, 650 €, Trike Road Glide 3 Demo 1.260 €. Falls Betrag oder Name dort anders sind,
+   ist das je Bike ein Wert im Skript und schnell geändert.
 
 ## Wie es danach aussieht (Beispiel Road Glide 2026)
 
@@ -103,7 +101,7 @@ Bewusst nicht gewählt: nur die Anzeige im Theme hochrechnen. Dann würden Sorti
 
 Einheitlicher Begriff überall: „Transport und Aufbau“ (so heißt die Pauschale). „Überführung“ verschwindet aus den Beschriftungen.
 
-**Festpreis-Bikes (Beispiel Demo-Bike Low Rider ST 2026, Betrag nach Frage 8):**
+**Festpreis-Bikes (Beispiel Demo-Bike Low Rider ST 2026):**
 
 | Stelle | heute | danach |
 |---|---|---|
@@ -117,7 +115,7 @@ Motorrads auf Anfrage möglich.“ und verliert das falsche „Gesamtpreis inkl.
 
 ## Schritte
 
-1. **Sicherung:** alle betroffenen Bikes (24 Katalog + 8 Festpreis, nach Frage 7 ggf. + 6 Gebrauchte = 38) mit
+1. **Sicherung:** alle betroffenen Bikes (24 Katalog + 8 Festpreis = 32) mit
    Varianten-IDs, Preisen, Bestandseinstellungen, Preis-Hinweis, Beschreibung und SEO nach
    `sicherungen/preise-vor-gesamtpreis-<Datum>.json` (außerhalb des Repos).
 2. **Neues Metafeld** `bike.transportpauschale` (Ganzzahl, Euro) anlegen, noch ohne Werte. `bike.ab_preis` bleibt als
@@ -133,12 +131,11 @@ Motorrads auf Anfrage möglich.“ und verliert das falsche „Gesamtpreis inkl.
    Varianten auf alter Preis + Pauschale (`productVariantsBulkUpdate`), Preis-Hinweis, Beschreibungsblock und
    SEO-Beschreibung ersetzen. So passen Preis und Beschriftung je Bike nach
    Sekunden zusammen, nicht erst nach allen.
-   Festpreis-Bikes: SEO „Preis: X €.“ → „Preis: X+650 € inkl. Transport & Aufbau.“, Preis-Hinweis wie in der Tabelle oben,
-   „Verkauf im Kundenauftrag.“ bei der Ultra Limited bleibt (falls Frage 7 sie einschließt).
+   Festpreis-Bikes: SEO „Preis: X €.“ → „Preis: X+650 € inkl. Transport & Aufbau.“, Preis-Hinweis wie in der Tabelle oben.
    Der Trockenlauf listet zusätzlich jeden Euro-Betrag in den Beschreibungen. Aufpreise wie „Black +1.500 €“ bleiben richtig,
    andere Preisnennungen fallen so auf.
 5. **Reihenfolge:** `reorder.py` für Motorräder (64) und Neufahrzeuge (52) nachziehen. Fast alle Bikes steigen um denselben Betrag
-   (Trikes um mehr), die Reihenfolge verschiebt sich also kaum; Gebrauchte nur, falls Frage 7 sie ausschließt. Kollektionen bis 50
+   (Trikes um mehr), die Gebrauchten bleiben. Gegenüber Gebrauchten verschiebt sich die Reihenfolge leicht. Kollektionen bis 50
    Bikes sortiert das Theme selbst.
 6. **2027 vorbereiten:** In `docs/plan-modelle-2027.md` („Später: Preise nachtragen“) und in den Import-Skripten gilt dann:
    Preis = UVP + Pauschale (650 €, die 3 Trikes 2027 1.260 €), `bike.transportpauschale` setzen, neuer Preis-Hinweis.
@@ -146,7 +143,7 @@ Motorrads auf Anfrage möglich.“ und verliert das falsche „Gesamtpreis inkl.
    Kollektion „Preis aufsteigend“ und Preisfilter, ld+json. Stichprobe: Sprint 440, Road Glide, Street Glide 3 Limited (Trike),
    Low Rider S Lager-Neufahrzeug, Road Glide 3 Demo (Trike), ein Gebrauchter und ein Bike „Preis auf Anfrage“ (unverändert).
    Warenkorb lehnt weiter jedes Bike ab (422).
-8. **Neue Bikes ab jetzt:** Wer ein Bike anlegt (Demo, Gebraucht, Lager, Import), trägt den Preis **mit** Pauschale ein und
+8. **Neue Bikes ab jetzt:** Wer ein Neu- oder Demo-Bike anlegt (Lager, Demo, Import; Gebrauchte nicht), trägt den Preis **mit** Pauschale ein und
    setzt `bike.transportpauschale`. Damit das nicht vergessen wird: ein kleines Prüfskript listet Bikes mit Preis, aber ohne
    Pauschale, und im Admin steht an der Metafeld-Beschreibung ein Hinweis. Die Import-Skripte (import2027.py, check2027.py)
    bekommen die Pauschale fest eingebaut.
@@ -177,6 +174,6 @@ vor dem Push `git pull`, und deren Dateien (z. B. docs/plan-rechtstexte.md) nich
   einige Minuten den neuen Preis mit der alten Beschriftung „Ab-Preis laut Harley-Davidson“ gezeigt.
 - Ergänzt: Frage 3 (weitere Pflichtkosten), einheitlicher Begriff „Transport und Aufbau“, Trockenlauf mit allen Euro-Beträgen,
   Abstimmung mit der Rechtstexte-Sitzung.
-- Nach Lucas Antworten (03.12.): Umfang von 24 auf 32 Bikes (+ 2 Lager-Neufahrzeuge, + 6 Demo-Bikes), mit Frage 7 ggf. 38.
+- Nach Lucas Antworten (03.12.): Umfang von 24 auf 32 Bikes (+ 2 Lager-Neufahrzeuge, + 6 Demo-Bikes), Gebrauchte bleiben (Frage 7).
   Gefunden dabei: Die Lager-Neufahrzeuge behaupten heute „Gesamtpreis inkl. Überführung und Nebenkosten“, das stimmt nicht.
   Neu: Schritt 8 (neue Bikes), Fragen 7 und 8.

@@ -150,10 +150,17 @@
             {%- liquid
               assign bike = block.settings.product
               assign price_text = block.settings.price_text
+              assign price_note = ''
               if price_text == blank and bike != blank
                 assign price_text = bike.price | money_without_trailing_zeros
                 if bike.price == 0
                   assign price_text = 'Preis auf Anfrage'
+                elsif bike.metafields.bike.transportpauschale.value > 0
+                  # Gesamtpreis inkl. Transport- und Aufbaupauschale (docs/plan-gesamtpreise.md); „ab“ nur bei verschiedenen Variantenpreisen
+                  if bike.price_varies
+                    assign price_text = 'ab ' | append: price_text
+                  endif
+                  assign price_note = 'Gesamtpreis inkl. MwSt., Transport und Aufbau'
                 elsif bike.metafields.bike.ab_preis.value
                   assign price_text = 'ab ' | append: price_text
                 endif
@@ -176,7 +183,7 @@
                 {%- endif -%}
                 <div class="hero__offer">
                   {%- if price_text != blank -%}
-                    <p class="hero__price">{{ price_text }}</p>
+                    <p class="hero__price">{{ price_text }}{% if price_note != blank %}<span class="hero__price-note">{{ price_note }}</span>{% endif %}</p>
                   {%- endif -%}
                   <div class="hero__actions">
                     {%- if detail_url != blank -%}

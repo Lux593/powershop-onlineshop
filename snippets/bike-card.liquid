@@ -24,6 +24,7 @@
   assign family = product.metafields.bike.modellfamilie.value
   assign tax = product.metafields.bike.besteuerung.value
   assign from_price = product.metafields.bike.ab_preis.value
+  assign fee = product.metafields.bike.transportpauschale.value
   assign img_sizes = sizes | default: '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
   assign img_loading = loading | default: 'lazy'
   # Nur lazy ausgegebene Bilder blenden beim Laden ein (shop.css, .fade-on-load). Ein Vorlader stellt sie später auf eager, das Merkmal bleibt.
@@ -148,10 +149,16 @@
         {%- comment -%} Preis 0 = noch kein Preis veröffentlicht (z. B. neues Modelljahr): „Preis auf Anfrage“ statt „0 €“ {%- endcomment -%}
         <strong>Preis auf Anfrage</strong>
         <span class="caption muted">Wir nennen dir den Preis gern persönlich</span>
+      {%- elsif fee > 0 -%}
+        {%- comment -%} Gesamtpreis inkl. Transport- und Aufbaupauschale (docs/plan-gesamtpreise.md): „ab“ nur, wenn die Varianten verschieden kosten {%- endcomment -%}
+        <strong>{% if product.price_varies %}ab {% endif %}{{ product.price | money_without_trailing_zeros }}</strong>
+        <span class="caption muted">
+          {%- if tax == '25a' %}Gesamtpreis inkl. Transport und Aufbau · MwSt. nicht ausweisbar (§ 25a UStG){% else %}Gesamtpreis inkl. 19 % MwSt., Transport und Aufbau{% endif -%}
+        </span>
       {%- else -%}
         <strong>{% if from_price %}ab {% endif %}{{ product.price | money_without_trailing_zeros }}</strong>
         <span class="caption muted">
-          {%- if from_price %}Ab-Preis · {% elsif zustand == 'neu' %}Gesamtpreis inkl. Überführung · {% endif -%}
+          {%- if from_price %}Ab-Preis · {% endif -%}
           {%- if tax == '25a' %}MwSt. nicht ausweisbar (Differenzbesteuerung § 25a UStG){% else %}inkl. 19 % MwSt.{% endif -%}
         </span>
       {%- endif -%}
