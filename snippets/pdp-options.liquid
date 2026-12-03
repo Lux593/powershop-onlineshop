@@ -68,8 +68,9 @@
 
 {%- liquid
   comment
-    Motorräder laufen immer über die Anfrage, nie über den Warenkorb. Modelle ohne Preis (Preis 0, „Preis auf Anfrage“) haben
-    Bestandsführung mit Bestand 0, damit die Warenkorb-API sie nicht annimmt. Für die Auswahl (Farbe, Räder) gelten alle
+    Motorräder laufen immer über die Anfrage, nie über den Warenkorb. Gesperrt sind sie seit 03.12.2026 im Shop über
+    „requiresSellingPlan“ ohne Verkaufsplan: Warenkorb-API und Kassen-Links lehnen sie ab (422), sie bleiben aber „verfügbar“
+    und rutschen in der Suche nicht ans Ende (eine Sperre über Bestand 0 täte das). Für die Auswahl (Farbe, Räder) gelten alle
     Varianten eines Motorrads trotzdem als wählbar, sonst wären die Räder-Chips durchgestrichen und gesperrt (product.js).
   endcomment
   assign all_selectable = false

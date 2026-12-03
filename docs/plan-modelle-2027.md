@@ -76,7 +76,7 @@ Ob die Garantie für 2027 so gilt, bitte bestätigen. Sonst lasse ich den Satz w
 | Farbpunkt | bekannte Farben mit dem Wert aus dem Shop (Vivid Black = #111111), neue mit dem H-D-Hex-Wert |
 | SKU | H-D-Produktcode in Großbuchstaben (z. B. 2027-STREET-BOB-M04LC) |
 | Preis | 0 (= „Preis auf Anfrage“) |
-| Bestand | Bestandsführung an, Bestand 0, nicht weiterverkaufen (Sperre gegen Bestellung über die Warenkorb-Schnittstelle) |
+| Bestand | Seit 03.12. ohne Bestandsführung. Die Kaufsperre läuft über „requiresSellingPlan“ (siehe unten, gilt für alle Motorräder) |
 | Steuer / Versand / Gewicht | steuerpflichtig, Versand nötig, 0 kg (wie alle Bikes) |
 | Variantenbild | Frame 01 der Variante |
 
@@ -120,7 +120,7 @@ Danach: Motorräder 64, Neufahrzeuge 52, Neue Modelle 2027: 27.
 | Schnellsuche | „ab … €“ | „Preis auf Anfrage“ |
 | Suchergebnisseite | ohne Preis | nichts |
 | Google-Daten / og:price | Preis | bei Preis 0 weglassen |
-| Warenkorb | Theme sperrt die Kasse mit Bike im Warenkorb | zusätzlich Bestand 0 gegen die Warenkorb-Schnittstelle |
+| Warenkorb | Theme sperrt die Kasse mit Bike im Warenkorb | zusätzlich „requiresSellingPlan“ ohne Verkaufsplan: Warenkorb-Schnittstelle und Kassen-Links lehnen jedes Motorrad ab (422) |
 | Passt-Check, Auswahl | 2027 schon da (01.12.) | nichts |
 | Passt-Check, Teile | 694 Teile enden bei 2026 | Auffrischen (Schritt 6) |
 | n8n „Verfügbarkeit abgleichen“ | Motorräder ausgenommen (Code geprüft) | nichts |
@@ -130,7 +130,7 @@ Danach: Motorräder 64, Neufahrzeuge 52, Neue Modelle 2027: 27.
 
 | Risiko | Absicherung |
 |---|---|
-| 0-€-Bestellung über die Warenkorb-Schnittstelle | Bestand 0 und „nicht weiterverkaufen“. In Stufe 2 live mit einer Testanfrage prüfen. |
+| 0-€-Bestellung über die Warenkorb-Schnittstelle | Seit 03.12. „requiresSellingPlan“ bei allen 64 Motorrädern, live geprüft (422, Kassen-Link mit Fehler). Die frühere Sperre über Bestand 0 schob die Bikes in der Suche ans Ende und ist zurückgenommen. |
 | „0 €“ irgendwo sichtbar | 6 Stellen im Theme, dazu prüft das Prüfskript den SEO-Text auf „0 €“ |
 | Fehlende oder falsche Felder und Tags | **Prüfskript** nach dem Import (siehe Schritt 4), Bericht je Bike |
 | Graue Farbpunkte, Farbe fehlt im Filter | 16 Farbeinträge vor dem Import anlegen, das Prüfskript gleicht jede Farbe ab |
@@ -199,6 +199,6 @@ Das Theme zeigt den Preis dann von selbst.
 ## Grenzen
 
 - Ändert H-D den Seitenaufbau, bricht das Skript mit Meldung ab und schreibt nichts Halbes.
-- Ob Bestand 0 die Bikes in Suche oder Filtern ausblendet, hängt an Shop-Einstellungen. Das prüfe ich in Stufe 2. Notfalls
-  sperre ich den Warenkorb auf anderem Weg.
+- Bestand 0 hat die Bikes in der Suche ans Ende geschoben (03.12. geprüft: Street Bob 2027 auf Platz 54 von 61). Deshalb läuft die
+  Sperre seit 03.12. über „requiresSellingPlan“, die Bikes bleiben „verfügbar“.
 - Die Texte schreibe ich aus den H-D-Daten. Bei 26 Modellen lohnt ein kurzer Blick von dir in Stufe 2.
