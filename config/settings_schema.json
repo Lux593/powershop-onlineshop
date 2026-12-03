@@ -147,6 +147,7 @@
           { "value": "once", "label": "Nur beim allerersten Besuch" },
           { "value": "always", "label": "Bei jedem Aufruf der Startseite (zum Testen)" }
         ],
+        "info": "„Einmal pro Tag“ und „Nur beim allerersten Besuch“ speichern dauerhaft im Browser. Das braucht laut Datenschutz eine Einwilligung, darum bleibt „Einmal pro Besuch“ der Standard.",
         "default": "session"
       },
       {

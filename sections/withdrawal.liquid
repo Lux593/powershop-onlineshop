@@ -1,0 +1,66 @@
+{%- comment -%}
+  „Vertrag widerrufen“ (§ 356a BGB): zweite Stufe der Widerrufsfunktion. Der Link „Vertrag widerrufen“ in der Fußzeile und auf
+  allen Rechtsseiten führt hierher (auch über die Kurzadresse /widerruf, eine Weiterleitung im Admin). Hier gibt man Name,
+  E-Mail-Adresse und Bestellung an und bestätigt mit „Widerruf bestätigen“.
+
+  Übergangslösung bis zur Widerrufs-App: Das Formular ist Shopifys Kontaktformular und geht per E-Mail an die Kontaktadresse des
+  Shops (Einstellungen > Allgemein). Die Eingangsbestätigung mit Inhalt, Datum und Uhrzeit muss das Team bis dahin selbst sofort
+  per E-Mail schicken. Sobald die App läuft, ersetzt ihr Block dieses Formular (oder /widerruf zeigt auf die App).
+{%- endcomment -%}
+
+{%- capture body_html -%}
+  <div class="withdraw">
+    <div class="legal__prose">
+      <p>Hier kannst du einen Vertrag widerrufen, den du in unserem Onlineshop geschlossen hast. Gib dazu deinen Namen, deine E-Mail-Adresse und deine Bestellnummer an. Mit „Widerruf bestätigen“ schickst du den Widerruf ab.</p>
+      <p>Wir bestätigen dir den Eingang mit dem Inhalt deiner Erklärung sowie Datum und Uhrzeit per E-Mail. Die Bedingungen stehen in der <a href="{{ shop.refund_policy.url | default: '/policies/refund-policy' }}">Widerrufsbelehrung</a>.</p>
+    </div>
+
+    {%- form 'contact', id: 'withdrawal-form', class: 'withdraw__form' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="withdraw__done" role="status" tabindex="-1" data-withdraw-done>
+          <h2 class="h3">Dein Widerruf ist eingegangen</h2>
+          <p>Eingang: {{ 'now' | date: '%d.%m.%Y um %H:%M Uhr' }}</p>
+          <p>Du bekommst gleich eine Bestätigung per E-Mail mit dem Inhalt deiner Erklärung. Kommt keine an, schau bitte im Spam-Ordner nach oder ruf uns an: <a href="tel:+49762162022">+49 7621 62022</a>.</p>
+        </div>
+      {%- else -%}
+        {%- if form.errors -%}
+          <p class="withdraw__error" role="alert">Bitte prüfe deine Angaben: {{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <input type="hidden" name="contact[Betreff]" value="Widerruf über den Onlineshop">
+        <p class="withdraw__hint">Felder mit <span class="withdraw__req" aria-hidden="true">*</span> sind Pflichtfelder.</p>
+        <div class="field">
+          <label for="withdraw-name">Name <span class="withdraw__req" aria-hidden="true">*</span></label>
+          <input class="input" id="withdraw-name" type="text" name="contact[name]" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="withdraw-email">E-Mail-Adresse für die Bestätigung <span class="withdraw__req" aria-hidden="true">*</span></label>
+          <input class="input" id="withdraw-email" type="email" name="contact[email]" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="withdraw-order">Bestellnummer <span class="withdraw__req" aria-hidden="true">*</span></label>
+          <input class="input" id="withdraw-order" type="text" name="contact[Bestellnummer]" required aria-describedby="withdraw-order-hint" placeholder="z. B. #1001">
+          <span class="withdraw__hint" id="withdraw-order-hint">Steht in deiner Bestellbestätigung.</span>
+        </div>
+        <div class="field">
+          <label for="withdraw-items">Welche Artikel widerrufst du?</label>
+          <input class="input" id="withdraw-items" type="text" name="contact[Artikel]" aria-describedby="withdraw-items-hint">
+          <span class="withdraw__hint" id="withdraw-items-hint">Leer lassen, wenn du die ganze Bestellung widerrufst.</span>
+        </div>
+        <div class="field">
+          <label for="withdraw-body">Deine Erklärung</label>
+          <textarea class="input" id="withdraw-body" name="contact[body]" rows="4">Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der oben genannten Waren.</textarea>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Widerruf bestätigen</button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+{%- endcapture -%}
+
+{% render 'legal-shell', current: 'widerruf', content: body_html %}
+
+{% schema %}
+{
+  "name": "Vertrag widerrufen",
+  "settings": []
+}
+{% endschema %}

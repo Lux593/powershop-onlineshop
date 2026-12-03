@@ -1,0 +1,30 @@
+{% doc %}
+  Anzeigename einer Rechtsseite. Shopify vergibt die Titel der Richtlinien selbst (z. B. „Rückerstattungsrichtlinie“), im Shop
+  heißen sie so, wie man sie in Deutschland kennt. Genutzt von Seitenkopf, Rechtstexte-Leiste und <title> (meta-tags).
+
+  @param {string} [handle] - Letzter Teil der Adresse, z. B. 'refund-policy'. Ohne Angabe die aktuelle Seite.
+
+  @example
+  {% render 'legal-title', handle: 'legal-notice' %}
+{% enddoc %}
+
+{%- liquid
+  assign h = handle | default: request.path
+  assign h = h | split: '/' | last
+  case h
+    when 'legal-notice'
+      echo 'Impressum'
+    when 'terms-of-service'
+      echo 'AGB & Kundeninformationen'
+    when 'refund-policy'
+      echo 'Widerrufsbelehrung'
+    when 'privacy-policy'
+      echo 'Datenschutzerklärung'
+    when 'shipping-policy'
+      echo 'Versand & Zahlung'
+    when 'contact-information'
+      echo 'Kontakt'
+    when 'widerruf'
+      echo 'Vertrag widerrufen'
+  endcase
+-%}

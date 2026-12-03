@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "withdrawal",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

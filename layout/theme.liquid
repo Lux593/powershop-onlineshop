@@ -70,6 +70,7 @@
             if (mode === 'once' && last) return;
             if (mode === 'day' && last && Date.now() - Number(last) < 864e5) return;
           }
+          d.setAttribute('data-intro-repeat', mode || 'session');
           d.setAttribute('data-intro-variant', matchMedia('(orientation: portrait), (max-width: 767px)').matches ? 'portrait' : 'landscape');
           d.classList.add('intro-on');
           setTimeout(function () { if (!d.hasAttribute('data-intro-ready')) d.classList.remove('intro-on'); }, 6000);
@@ -105,6 +106,11 @@
     {{ 'shop.css' | asset_url | stylesheet_tag }}
     {%- if template.name == 'page' %}
     {{ 'pages.css' | asset_url | stylesheet_tag }}
+    {%- endif %}
+    {%- comment -%} Rechtsseiten: Richtlinien (/policies/…) und „Vertrag widerrufen“ (snippets/legal-shell.liquid) {%- endcomment -%}
+    {%- if request.page_type == 'policy' or template.suffix == 'widerruf' %}
+    {{ 'legal.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'legal.js' | asset_url }}" defer></script>
     {%- endif %}
 
     {%- comment -%}
@@ -202,7 +208,16 @@
     {% sections 'header-group' %}
 
     <main id="main">
-      {{ content_for_layout }}
+      {%- comment -%}
+        Richtlinien (Einstellungen > Richtlinien) haben keine eigene Vorlage: Shopify liefert nur den Text. Den Rahmen mit Seitenkopf,
+        Rechtstexte-Leiste und Inhaltsverzeichnis setzt snippets/legal-shell.liquid drumherum.
+      {%- endcomment -%}
+      {%- if request.page_type == 'policy' -%}
+        {%- assign legal_handle = request.path | split: '/' | last -%}
+        {% render 'legal-shell', current: legal_handle, content: content_for_layout %}
+      {%- else -%}
+        {{ content_for_layout }}
+      {%- endif -%}
     </main>
 
     {% sections 'footer-group' %}

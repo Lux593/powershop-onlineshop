@@ -1,0 +1,71 @@
+{% doc %}
+  Rahmen aller Rechtsseiten (Richtlinien unter /policies/… und die Seite „Vertrag widerrufen“): dunkler Seitenkopf mit der einzigen
+  Hauptüberschrift, links die Leiste mit allen Rechtstexten, dem Knopf „Vertrag widerrufen“ und dem Inhaltsverzeichnis, rechts der
+  Text. Stile in assets/legal.css, Inhaltsverzeichnis in assets/legal.js (ohne Skript bleibt es einfach weg).
+
+  Die Texte selbst stehen in Shopify unter Einstellungen > Richtlinien. Shopify setzt seinen eigenen Titel als <h1> in den Text,
+  legal.css blendet ihn aus, die Überschrift im Seitenkopf ersetzt ihn (sonst gäbe es zwei <h1>).
+
+  @param {string} current - Handle der aktuellen Seite: 'legal-notice', 'terms-of-service', 'refund-policy', 'privacy-policy',
+    'shipping-policy', 'contact-information' oder 'widerruf'
+  @param {string} content - HTML des Hauptteils (bei Richtlinien content_for_layout)
+
+  @example
+  {% render 'legal-shell', current: 'widerruf', content: body_html %}
+{% enddoc %}
+
+{%- liquid
+  assign order = 'legal-notice,terms-of-service,refund-policy,privacy-policy,shipping-policy,contact-information' | split: ','
+  capture title
+    render 'legal-title', handle: current
+  endcapture
+  if title == blank
+    assign title = page_title
+  endif
+-%}
+
+<section class="page-banner on-dark textured legal-banner">
+  <div class="container page-banner__inner">
+    <div class="page-banner__text">
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <ol>
+          <li><a href="{{ routes.root_url }}">Home</a></li>
+          <li><span>Rechtliches</span></li>
+          <li><span aria-current="page">{{ title | escape }}</span></li>
+        </ol>
+      </nav>
+      <h1>{{ title | escape }}</h1>
+    </div>
+  </div>
+</section>
+
+<div class="container legal" data-legal>
+  <aside class="legal__aside">
+    <nav class="legal__nav" aria-label="Rechtstexte">
+      <h2 class="legal__label">Rechtstexte</h2>
+      <ul>
+        {%- for h in order -%}
+          {%- assign url = '' -%}
+          {%- for policy in shop.policies -%}
+            {%- assign tail = policy.url | split: '/' | last -%}
+            {%- if tail == h -%}{%- assign url = policy.url -%}{%- endif -%}
+          {%- endfor -%}
+          {%- if url != blank -%}
+            <li><a href="{{ url }}"{% if h == current %} aria-current="page"{% endif %}>{% render 'legal-title', handle: h %}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+        <li><button type="button" data-cookie-settings>Cookie-Einstellungen</button></li>
+      </ul>
+      <a class="btn btn--outline-dark btn--block legal__withdraw" href="{{ routes.root_url }}pages/widerruf"{% if current == 'widerruf' %} aria-current="page"{% endif %}>Vertrag widerrufen</a>
+    </nav>
+
+    <details class="legal__toc" data-legal-toc hidden>
+      <summary class="legal__label">Inhalt dieser Seite</summary>
+      <ol></ol>
+    </details>
+  </aside>
+
+  <article class="legal__body">
+    {{ content }}
+  </article>
+</div>

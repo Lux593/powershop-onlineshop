@@ -36,6 +36,7 @@
   assign footer_cols = 0
   assign footer_size_guide = false
   assign footer_cookie_settings = false
+  assign footer_withdrawal = false
   comment
     Shopify führt den Link „Cookie-Einstellungen“ (#shopifyReshowConsentBanner) selbst unter den Richtlinien. Zeigt das Theme
     seinen eigenen Knopf (Häkchen in einem Link-Block), entfällt der Shopify-Link im Rückfall, sonst stünde er doppelt da.
@@ -56,6 +57,9 @@
         endif
         if block.settings.show_cookie_settings
           assign footer_cookie_settings = true
+        endif
+        if block.settings.show_withdrawal
+          assign footer_withdrawal = true
         endif
       endif
     endif
@@ -119,6 +123,13 @@
                   <li><button type="button" data-cookie-settings>Cookie-Einstellungen</button></li>
                 {%- endif -%}
               </ul>
+              {%- comment -%}
+                Widerrufsfunktion (§ 356a BGB): ständig verfügbar, gut lesbar und hervorgehoben, darum als Knopf unter der Spalte.
+                Ziel ist die Seite „Vertrag widerrufen“ (Vorlage page.widerruf, sections/withdrawal.liquid).
+              {%- endcomment -%}
+              {%- if block.settings.show_withdrawal -%}
+                <a class="footer__withdraw" href="{{ routes.root_url }}pages/widerruf">Vertrag widerrufen</a>
+              {%- endif -%}
             </div>
           {%- endif -%}
         {%- when 'social' -%}
@@ -165,11 +176,12 @@
             {%- if policy.url == blank or policy.url == shop.shipping_policy.url or menu_urls contains policy.url -%}
               {%- continue -%}
             {%- endif -%}
-            {%- if cookie_button and policy.url contains 'shopifyReshowConsentBanner' -%}
+            {%- if cookie_button and policy.url contains 'ConsentBanner' -%}
               {%- continue -%}
             {%- endif %} · <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
           {%- endfor -%}
         {%- endif -%}
+        {%- if footer_withdrawal %} · <a class="footer__withdraw-inline" href="{{ routes.root_url }}pages/widerruf">Vertrag widerrufen</a>{% endif -%}
         {%- if footer_cookie_settings %} · <button type="button" data-cookie-settings>Cookie-Einstellungen</button>{% endif -%}
         {%- if footer_size_guide %} · <button type="button" data-open="sizeguide">Größentabelle</button>{% endif -%}
       </p>
@@ -196,7 +208,8 @@
         { "type": "text", "id": "title", "label": "Überschrift", "default": "Kundenservice" },
         { "type": "link_list", "id": "menu", "label": "Menü" },
         { "type": "checkbox", "id": "show_size_guide", "label": "Link zur Größentabelle anhängen", "default": false },
-        { "type": "checkbox", "id": "show_cookie_settings", "label": "Link zu den Cookie-Einstellungen anhängen", "default": false }
+        { "type": "checkbox", "id": "show_cookie_settings", "label": "Link zu den Cookie-Einstellungen anhängen", "default": false },
+        { "type": "checkbox", "id": "show_withdrawal", "label": "Knopf „Vertrag widerrufen“ anhängen", "default": false, "info": "Pflicht seit 19.06.2026 (§ 356a BGB): muss auf jeder Seite erreichbar sein. Führt zur Seite /pages/widerruf." }
       ]
     },
     {

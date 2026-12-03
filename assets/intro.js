@@ -265,7 +265,11 @@
     if (window.PS && PS.lenis && PS.lenis.start) PS.lenis.start();
     // Als gesehen merken (Speicher kann gesperrt sein: Safari privat, Cookies aus)
     try { sessionStorage.setItem('ps-intro', '1'); } catch (e) {}
-    try { localStorage.setItem('ps-intro', String(Date.now())); } catch (e) {}
+    // Dauerhaft (localStorage) nur bei „Einmal pro Tag“ oder „Nur beim allerersten Besuch“: das ist nicht unbedingt nötig und
+    // bräuchte nach § 25 TDDDG eine Einwilligung. Standard „Einmal pro Besuch“ kommt mit dem Sitzungsspeicher aus.
+    if (/^(day|once)$/.test(html.getAttribute('data-intro-repeat') || '')) {
+      try { localStorage.setItem('ps-intro', String(Date.now())); } catch (e) {}
+    }
     root.classList.add('is-released'); // der Überzug lässt Klicks durch
     // Header und Ankündigungsleiste gleiten ein (intro.css). Nicht, wenn es nie einen Intro gab (noFocus = true: früher Ausstieg).
     if (noFocus !== true) {

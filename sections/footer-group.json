@@ -7,7 +7,7 @@
       "blocks": {
         "company": { "type": "links", "settings": { "title": "Power Shop", "menu": "footer" } },
         "service": { "type": "links", "settings": { "title": "Kundenservice", "menu": "customer-service", "show_size_guide": true } },
-        "legal": { "type": "links", "settings": { "title": "Rechtliches", "menu": "legal", "show_cookie_settings": true } },
+        "legal": { "type": "links", "settings": { "title": "Rechtliches", "menu": "legal", "show_cookie_settings": true, "show_withdrawal": true } },
         "social": { "type": "social", "settings": { "title": "Folge uns" } }
       },
       "block_order": ["company", "service", "legal", "social"],

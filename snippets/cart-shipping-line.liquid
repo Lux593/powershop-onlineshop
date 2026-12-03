@@ -21,3 +21,5 @@
     echo 'inkl. MwSt., zzgl. Versand'
   endif
 -%}
+{%- comment -%} Lieferbeschränkung muss vor der Kasse klar sein (§ 312j Abs. 1 BGB): Versand nur innerhalb Deutschlands {%- endcomment -%}
+{%- unless pickup %} · Lieferung nur innerhalb Deutschlands{% endunless -%}

@@ -123,8 +123,8 @@
       assign pickup = true
     endif
   endif
-  assign label_stock = 'Lieferzeit ' | append: time_stock
-  assign label_order = 'Lieferzeit ' | append: time_order
+  assign label_stock = 'Lieferzeit ca. ' | append: time_stock
+  assign label_order = 'Lieferzeit ca. ' | append: time_order
   assign label_mixed = label_stock | append: ', sonst ' | append: time_order
   # Die Zeiten sind freie Texte im Nominativ („5–7 Werktage“), darum in Klammern statt „in 5–7 Werktagen“
   if pickup

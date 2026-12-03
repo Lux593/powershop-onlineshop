@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Power Shop – Rechtsseiten (Richtlinien unter /policies/… und „Vertrag widerrufen“)
+   Rahmen: snippets/legal-shell.liquid. Am Desktop links eine mitlaufende Leiste (Rechtstexte, „Vertrag widerrufen“,
+   Inhaltsverzeichnis), rechts der Text in Lesebreite. Am Handy zuerst das aufklappbare Inhaltsverzeichnis, dann der Text,
+   die Rechtstexte-Leiste am Ende.
+   ========================================================================== */
+
+.legal-banner .page-banner__inner { min-height: 0; }
+.legal-banner .page-banner__text { padding-block: 40px; }
+.legal-banner h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1; }
+
+.legal { display: grid; gap: var(--s-4); padding-block: var(--s-4) var(--s-6); }
+.legal__aside { display: contents; }
+.legal__toc { order: 1; }
+.legal__body { order: 2; min-width: 0; }
+.legal__nav { order: 3; }
+
+@media (min-width: 1024px) {
+  .legal { grid-template-columns: 260px minmax(0, 1fr); column-gap: 72px; padding-block: var(--s-6) 80px; }
+  .legal__aside {
+    display: grid; gap: var(--s-4); align-content: start; align-self: start;
+    position: sticky; top: calc(var(--header-offset) + var(--s-3));
+    max-height: calc(100vh - var(--header-offset) - var(--s-6)); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .legal__body { grid-column: 2; grid-row: 1; }
+}
+
+/* ---------- Leiste: Rechtstexte ---------- */
+.legal__label {
+  display: block; font-family: var(--f-head); font-size: 14px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--c-muted); margin-bottom: var(--s-1);
+}
+.legal__nav { display: grid; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--c-line); }
+@media (min-width: 1024px) { .legal__nav { padding-top: 0; border-top: 0; } }
+.legal__nav ul { display: grid; }
+.legal__nav li a, .legal__nav li button {
+  display: flex; align-items: center; width: 100%; min-height: 44px; padding: 6px 0 6px 14px;
+  border-left: 2px solid var(--c-line); color: var(--c-text-soft); text-align: left; font-size: 15px;
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.legal__nav li a:hover, .legal__nav li button:hover { color: var(--c-black); border-left-color: var(--c-black); }
+.legal__nav li a[aria-current="page"] { color: var(--c-black); font-weight: 600; border-left-color: var(--c-orange); }
+.legal__withdraw { margin-top: var(--s-1); }
+.legal__withdraw[aria-current="page"] { background: var(--c-black); color: var(--c-white); }
+
+/* ---------- Inhaltsverzeichnis ---------- */
+.legal__toc { border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-offwhite); }
+.legal__toc summary {
+  display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 var(--s-2);
+  margin: 0; cursor: pointer; list-style: none;
+}
+.legal__toc summary::-webkit-details-marker { display: none; }
+.legal__toc summary::after { content: "+"; font-size: 20px; line-height: 1; color: var(--c-black); }
+.legal__toc[open] summary::after { content: "–"; }
+.legal__toc ol { display: grid; padding: 0 var(--s-2) var(--s-2); counter-reset: none; }
+.legal__toc a {
+  display: block; padding: 8px 0; font-size: 14px; line-height: 1.35; color: var(--c-text-soft);
+  border-top: 1px solid var(--c-line);
+}
+.legal__toc a:hover { color: var(--c-black); text-decoration: underline; text-underline-offset: 3px; }
+.legal__toc a.is-active { color: var(--c-black); font-weight: 600; }
+@media (min-width: 1024px) {
+  .legal__toc { border: 0; background: none; }
+  .legal__toc summary { padding: 0; min-height: 0; cursor: default; pointer-events: none; }
+  .legal__toc summary::after { content: none; }
+  .legal__toc ol { padding: 0; }
+  .legal__toc a { border-top: 0; padding: 6px 0 6px 14px; border-left: 2px solid var(--c-line); }
+  .legal__toc a.is-active { border-left-color: var(--c-black); }
+}
+
+/* ---------- Text ---------- */
+/* Shopify setzt um jede Richtlinie einen eigenen Rahmen mit Titel und schmaler Breite: Titel weg (der Seitenkopf trägt die
+   Überschrift), Breite und Abstände übernimmt .legal__body. */
+.legal__body .shopify-policy__container { max-width: none; margin: 0; padding: 0; }
+.legal__body .shopify-policy__title { display: none; }
+.legal__body .shopify-policy__body, .legal__body .rte { max-width: 72ch; }
+.legal__prose, .legal__body .rte { display: grid; gap: var(--s-2); color: var(--c-text-soft); line-height: 1.65; }
+.legal__body .rte > *, .legal__prose > * { margin: 0; }
+.legal__body h2 {
+  font-size: clamp(22px, 2.4vw, 28px); color: var(--c-black); margin-top: var(--s-4);
+  scroll-margin-top: calc(var(--header-offset) + var(--s-3));
+}
+.legal__body h2:first-child { margin-top: 0; }
+.legal__body h3 { font-size: var(--fs-h4); color: var(--c-black); margin-top: var(--s-2); }
+.legal__body strong { color: var(--c-black); }
+.legal__body a { color: var(--c-black); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.legal__body a:hover { text-decoration-thickness: 2px; }
+.legal__body ul, .legal__body ol { display: grid; gap: 6px; padding-left: 20px; }
+.legal__body ul { list-style: disc; }
+.legal__body ol { list-style: decimal; }
+.legal__body li::marker { color: var(--c-muted); }
+/* Fehlende Angaben in den Entwürfen ([ergänzen …]) fallen sofort auf */
+.legal__body mark { background: var(--c-mark); color: var(--c-black); padding: 0 4px; border-radius: var(--radius); }
+
+/* Tabellen (Versandkosten, Cookies): am Handy seitlich scrollbar statt gequetscht */
+.legal__body table {
+  display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 15px;
+  -webkit-overflow-scrolling: touch;
+}
+.legal__body th, .legal__body td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--c-line); }
+.legal__body th { font-family: var(--f-head); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-black); background: var(--c-offwhite); }
+.legal__body td:first-child { min-width: 160px; color: var(--c-black); }
+@media (min-width: 768px) { .legal__body table { display: table; } }
+
+/* ---------- Vertrag widerrufen (sections/withdrawal.liquid) ---------- */
+.withdraw { display: grid; gap: var(--s-3); max-width: 640px; }
+.withdraw__form { display: grid; gap: var(--s-2); padding: var(--s-3); border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-offwhite); }
+.withdraw__form textarea.input { min-height: 120px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
+.withdraw__hint { font-size: var(--fs-small); color: var(--c-muted); }
+.withdraw__req { color: var(--c-error); }
+.withdraw__done { display: grid; gap: var(--s-1); padding: var(--s-3); border-left: 4px solid var(--c-success); background: var(--c-badge-ok-bg); color: var(--c-black); }
+.withdraw__error { padding: var(--s-2); border-left: 4px solid var(--c-error); background: var(--c-badge-bad-bg); color: var(--c-black); }
+
+/* ---------- Druck: nur der Text ---------- */
+@media print {
+  .announcement-bar, .site-header, header, .site-footer, .legal__aside, .breadcrumb, .toast-wrap, .skip-link { display: none !important; }
+  .legal-banner { background: none !important; color: var(--c-pure-black) !important; }
+  .legal-banner::before { display: none !important; }
+  .legal { display: block; padding: 0; }
+  .legal__body .rte, .legal__body .shopify-policy__body { max-width: none; color: var(--c-pure-black); }
+  .legal__body a { color: var(--c-pure-black); }
+  .legal__body h2 { break-after: avoid; }
+}

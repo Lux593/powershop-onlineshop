@@ -1,5 +1,15 @@
 {
   "general": {
     "skip_to_content": "Zum Inhalt springen"
+  },
+  "shopify": {
+    "checkout": {
+      "general": {
+        "pay_now_button_label": "Zahlungspflichtig bestellen"
+      },
+      "review": {
+        "review_notice_html": "Mit deiner Bestellung akzeptierst du unsere <a href=\"/policies/terms-of-service\" target=\"_blank\">AGB</a>. Bitte beachte die <a href=\"/policies/refund-policy\" target=\"_blank\">Widerrufsbelehrung</a> und die <a href=\"/policies/privacy-policy\" target=\"_blank\">Datenschutzerklärung</a>."
+      }
+    }
   }
 }

@@ -34,6 +34,15 @@
   transition: color var(--t-fast), background-size var(--t-med) var(--ease);
 }
 .footer__cols a:hover, .footer__cols a:focus-visible, .footer__cols button:hover, .footer__cols button:focus-visible { color: var(--c-white); background-size: 100% 2px; }
+/* Knopf „Vertrag widerrufen“ unter der Spalte Rechtliches (§ 356a BGB: hervorgehoben, ständig erreichbar). Orange Rahmen auf dunkel,
+   beim Überfahren orange Fläche mit schwarzer Schrift (Orange-Flächen immer mit schwarzer Schrift, tokens.css). */
+.footer__cols .footer__withdraw {
+  min-height: 44px; margin-top: 14px; padding: 0 16px; border: 2px solid var(--c-orange); border-radius: var(--radius); background: none;
+  font-family: var(--f-head); font-size: 15px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--c-white);
+  transition: background-color var(--t-fast), color var(--t-fast);
+}
+.footer__cols .footer__withdraw:hover, .footer__cols .footer__withdraw:focus-visible { background: var(--c-orange); color: var(--c-black); }
+.footer__withdraw-inline { color: var(--c-white); font-weight: 600; }
 /* „Folge uns“ (seit 8.11.): über die volle Breite, Überschrift mittig, die Netze darunter in einer Reihe aus gleich breiten Feldern
    (bei drei Netzen 3 × 1), Symbol über dem Namen. Ohne Rahmen (Wunsch des Nutzers); beim Überfahren füllt sich das Feld leicht. */
 .footer__follow { grid-column: 1 / -1; text-align: center; }

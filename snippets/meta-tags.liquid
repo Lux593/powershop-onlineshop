@@ -89,8 +89,14 @@
   content="{{ og_description | escape }}"
 >
 
+{%- comment -%} Rechtsseiten mit den gewohnten Namen statt Shopifys Titeln („Rückerstattungsrichtlinie“), snippets/legal-title.liquid {%- endcomment -%}
+{%- assign title_text = page_title -%}
+{%- if request.page_type == 'policy' -%}
+  {%- capture legal_title -%}{% render 'legal-title' %}{%- endcapture -%}
+  {%- if legal_title != blank -%}{%- assign title_text = legal_title | escape -%}{%- endif -%}
+{%- endif -%}
 <title>
-  {{ page_title }}
+  {{ title_text }}
   {%- if current_tags %} &ndash; Schlagwort &bdquo;{{ current_tags | join: ', ' | escape }}&ldquo;{% endif -%}
   {%- if current_page != 1 %} &ndash; Seite {{ current_page }}{% endif -%}
   {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
