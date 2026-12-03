@@ -8,7 +8,30 @@ Pflichtkosten gibt es aktuell nicht. Dann muss der angezeigte Preis die Pauschal
 daneben reicht nicht. Die UVP darf zusätzlich genannt werden, solange der Gesamtpreis der hervorgehobene Preis ist.
 Das ist eine sorgfältige Einschätzung, keine Rechtsberatung.
 
-## Stand: umgesetzt am 03.12.2026
+## Entscheidung 03.12.2026 (abends): UVP groß, Pauschale „zzgl.“ darunter
+
+Nach dem Gesamtpreis-Umbau hat Luca entschieden, es umgekehrt zu zeigen: groß die UVP bzw. der Fahrzeugpreis, darunter
+„zzgl. 650 € Transport- und Aufbaupauschale“. Seine Gründe: Kunden sollen nicht denken, der Power Shop sei grundsätzlich
+teurer als die UVP von Harley-Davidson. Bikes können nur angefragt werden, der Kauf läuft persönlich vor Ort, und die
+Pauschale wird dort oft erlassen; sie ist eher ein Hinweis, dass sie allgemein anfällt.
+
+Das rechtliche Risiko (§ 3 PAngV, Gesamtpreis bei Pflichtkosten; EuGH C-476/14 zu Überführungskosten) ist benannt. Luca
+trägt die Entscheidung, der Punkt soll an den Anwalt der Rechtstexte-Prüfung. Keine Rechtsberatung.
+
+Umgesetzt (Theme a671218, Daten am 03.12.):
+- Alle Preise wieder wie vor dem Umbau (Sicherung, geprüft: 64 von 64 gleich). Sortierung, Filter und Google-Daten nutzen die UVP.
+- `bike.transportpauschale` bleibt bei den 32 Neu- und Demo-Bikes gesetzt und steuert den Zusatz:
+  Produktseite „35.240 € · UVP laut Harley-Davidson · inkl. 19 % MwSt. · zzgl. 650 € Transport- und Aufbaupauschale“
+  (Demo-Bikes „… und Zulassung“), Kaufleiste, Karten, Showroom und Hero „inkl. MwSt., zzgl. 650 € Transport und Aufbau“.
+  „ab“ nur bei verschiedenen Variantenpreisen, auf der Produktseite nie (eine Variante ist immer gewählt).
+- Texte: Katalog-Bikes wieder mit dem alten Preis-Hinweis und SEO („zzgl. 650 €“), Lager- und Demo-Bikes neu mit
+  „Preis inkl. 19 % MwSt., zzgl. Transport- und Aufbaupauschale von 650 €.“ und SEO „Preis: X € zzgl. 650 € Transport & Aufbau.“
+- Skript `gesamtpreis.py uvp` (Rückbau), `pauschale_check.py` prüft das Metafeld. Neue Bikes: Preis = UVP, Metafeld setzen,
+  Preis-Hinweis `hdmodel.PREIS_HINWEIS_UVP`.
+
+Der Abschnitt darunter beschreibt den Gesamtpreis-Stand, der von etwa 18 bis 20 Uhr live war.
+
+## Stand: umgesetzt am 03.12.2026 (überholt, siehe oben)
 
 - Theme (Commit 0f872c6): Produktseite, mobile Kaufleiste, Karten, Hero und Suchvorschläge zeigen bei Bikes mit
   `bike.transportpauschale` den Gesamtpreis; auf der Produktseite darunter „UVP 32.900 € + 650 € Transport und Aufbau“ bzw.

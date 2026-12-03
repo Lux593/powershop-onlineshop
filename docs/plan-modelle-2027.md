@@ -190,11 +190,12 @@ Danach: Motorräder 64, Neufahrzeuge 52, Neue Modelle 2027: 27.
 
 ## Später: Preise nachtragen
 
-Seit 03.12.2026 gilt der Gesamtpreis (docs/plan-gesamtpreise.md):
+Seit 03.12.2026 (Lucas Entscheidung, docs/plan-gesamtpreise.md): UVP groß, Pauschale „zzgl.“ darunter.
 
-1. Preis je Variante = UVP + Transport- und Aufbaupauschale (650 €, die 3 Trikes 1.260 €; `hdmodel.TRANSPORTPAUSCHALE`).
-2. Metafeld `bike.transportpauschale` setzen (650 bzw. 1260). Erst damit zeigt das Theme „Gesamtpreis inkl. Transport und Aufbau“.
-3. Preis-Hinweis = `hdmodel.PREIS_HINWEIS_GESAMTPREIS`, SEO „Ab X € inkl. Transport & Aufbau.“ (X = günstigste Variante mit Pauschale).
+1. Preis je Variante = UVP von Harley-Davidson (ohne Pauschale).
+2. Metafeld `bike.transportpauschale` setzen (650, die 3 Trikes 1260; `hdmodel.TRANSPORTPAUSCHALE`). Damit zeigt das Theme
+   „zzgl. 650 € Transport- und Aufbaupauschale“.
+3. Preis-Hinweis = `hdmodel.PREIS_HINWEIS_UVP`, SEO „Ab X € UVP zzgl. 650 € Transport & Aufbau.“ (X = günstigste Variante).
 4. Bestandsführung bleibt aus, die Kaufsperre (requiresSellingPlan) bleibt.
 5. Danach `pauschale_check.py` und `reorder.py` für motorraeder und motorraeder-neu.
 
