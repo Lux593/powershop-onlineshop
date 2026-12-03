@@ -108,7 +108,7 @@
 .withdraw__form textarea.input { min-height: 120px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
 .withdraw__hint { font-size: var(--fs-small); color: var(--c-muted); }
 .withdraw__req { color: var(--c-error); }
-/* Status wie die Badges (components.css): Fläche + feine Umrandung in der Statusfarbe */
+/* Statusmeldungen wie die Badges (components.css): Fläche + feine Umrandung in der Statusfarbe */
 .withdraw__done { display: grid; gap: var(--s-1); padding: var(--s-3); border-radius: var(--radius); background: var(--c-badge-ok-bg); box-shadow: inset 0 0 0 1px var(--c-badge-ok-line); color: var(--c-black); }
 .withdraw__error { padding: var(--s-2); border-radius: var(--radius); background: var(--c-badge-bad-bg); box-shadow: inset 0 0 0 1px var(--c-badge-bad-line); color: var(--c-badge-bad-text); }
 
