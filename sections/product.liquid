@@ -243,19 +243,18 @@
               <p>{% if is_new_bike and year != blank %}Die Preise für das Modelljahr {{ year }} nennen wir dir gern persönlich.{% else %}Den Preis nennen wir dir gern persönlich.{% endif %}</p>
             {%- elsif fee > 0 -%}
               {%- comment -%}
-                Gesamtpreis (docs/plan-gesamtpreise.md, 03.12.2026): Der Preis enthält die Transport- und Aufbaupauschale
-                (bike.transportpauschale, Euro), die jeder Käufer eines Neu- oder Demo-Bikes zahlt. Darunter klein, woraus er besteht:
-                UVP von Harley-Davidson (Katalog-Bikes) bzw. Fahrzeugpreis, plus Pauschale. Kein „ab“: Die Seite zeigt immer eine
-                gewählte Variante (ohne Auswahl ist die erste vorausgewählt), der Block lädt beim Wechsel neu.
+                Neu- und Demo-Bikes mit Pauschale (bike.transportpauschale, Euro): groß die UVP von Harley-Davidson (Katalog-Bikes)
+                bzw. der Fahrzeugpreis, darunter „zzgl. 650 € Transport- und Aufbaupauschale“. Lucas Entscheidung vom 03.12.2026
+                (docs/plan-gesamtpreise.md): Bikes gibt es nur auf Anfrage, die Pauschale wird vor Ort vereinbart, die UVP ist für
+                Kunden die wichtigere Zahl. Kein „ab“: Die Seite zeigt immer eine gewählte Variante (ohne Auswahl ist die erste
+                vorausgewählt), der Block lädt beim Wechsel neu.
               {%- endcomment -%}
-              {%- assign fee_cents = fee | times: 100 -%}
-              {%- assign base_cents = current_variant.price | minus: fee_cents -%}
               <strong>{{ current_variant.price | money_without_trailing_zeros }}</strong>
               <p>
-                {%- if tax == '25a' %}Gesamtpreis inkl. Transport und Aufbau · MwSt. nicht ausweisbar (Differenzbesteuerung § 25a UStG){% else %}Gesamtpreis inkl. 19 % MwSt., Transport und Aufbau{% endif -%}
-                {%- unless is_new_bike %} · zzgl. Zulassung{% endunless -%}
+                {%- if from_price %}UVP laut Harley-Davidson · {% endif -%}
+                {%- if tax == '25a' %}MwSt. nicht ausweisbar (Differenzbesteuerung § 25a UStG){% else %}inkl. 19 % MwSt.{% endif -%}
               </p>
-              <p>{% if from_price %}UVP{% else %}Fahrzeug{% endif %} {{ base_cents | money_without_trailing_zeros }} + {{ fee_cents | money_without_trailing_zeros }} Transport und Aufbau</p>
+              <p>zzgl. {{ fee | times: 100 | money_without_trailing_zeros }} Transport- und Aufbaupauschale{% unless is_new_bike %} und Zulassung{% endunless %}</p>
             {%- else -%}
               <strong>{% if from_price %}ab {% endif %}{{ current_variant.price | money_without_trailing_zeros }}</strong>
               <p>
@@ -344,13 +343,14 @@
         if current_variant.price == 0
           assign sticky_note = 'Wir nennen dir den Preis gern'
         elsif fee > 0
-          # Gesamtpreis: dieselbe Variante wie oben, ohne „ab“
+          # Pauschale „zzgl.“: dieselbe Variante wie oben, ohne „ab“
           assign sticky_from = false
           assign sticky_fixed = true
+          assign fee_text = fee | times: 100 | money_without_trailing_zeros
           if tax == '25a'
-            assign sticky_note = 'inkl. Transport und Aufbau, MwSt. nicht ausweisbar'
+            assign sticky_note = 'MwSt. nicht ausweisbar, zzgl. ' | append: fee_text | append: ' Transport und Aufbau'
           else
-            assign sticky_note = 'inkl. MwSt., Transport und Aufbau'
+            assign sticky_note = 'inkl. MwSt., zzgl. ' | append: fee_text | append: ' Transport und Aufbau'
           endif
         elsif tax == '25a'
           assign sticky_note = 'MwSt. nicht ausweisbar (§ 25a UStG)'

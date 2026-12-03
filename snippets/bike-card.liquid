@@ -150,10 +150,11 @@
         <strong>Preis auf Anfrage</strong>
         <span class="caption muted">Wir nennen dir den Preis gern persönlich</span>
       {%- elsif fee > 0 -%}
-        {%- comment -%} Gesamtpreis inkl. Transport- und Aufbaupauschale (docs/plan-gesamtpreise.md): „ab“ nur, wenn die Varianten verschieden kosten {%- endcomment -%}
+        {%- comment -%} UVP bzw. Fahrzeugpreis, darunter „zzgl.“ die Transport- und Aufbaupauschale (docs/plan-gesamtpreise.md); „ab“ nur, wenn die Varianten verschieden kosten {%- endcomment -%}
         <strong>{% if product.price_varies %}ab {% endif %}{{ product.price | money_without_trailing_zeros }}</strong>
         <span class="caption muted">
-          {%- if tax == '25a' %}Gesamtpreis inkl. Transport und Aufbau · MwSt. nicht ausweisbar (§ 25a UStG){% else %}Gesamtpreis inkl. 19 % MwSt., Transport und Aufbau{% endif -%}
+          {%- if from_price %}UVP · {% endif -%}
+          {%- if tax == '25a' %}MwSt. nicht ausweisbar (§ 25a UStG){% else %}inkl. 19 % MwSt.{% endif %}, zzgl. {{ fee | times: 100 | money_without_trailing_zeros }} Transport und Aufbau
         </span>
       {%- else -%}
         <strong>{% if from_price %}ab {% endif %}{{ product.price | money_without_trailing_zeros }}</strong>

@@ -156,11 +156,15 @@
                 if bike.price == 0
                   assign price_text = 'Preis auf Anfrage'
                 elsif bike.metafields.bike.transportpauschale.value > 0
-                  # Gesamtpreis inkl. Transport- und Aufbaupauschale (docs/plan-gesamtpreise.md); „ab“ nur bei verschiedenen Variantenpreisen
+                  # UVP bzw. Fahrzeugpreis, darunter „zzgl.“ die Pauschale (docs/plan-gesamtpreise.md); „ab“ nur bei verschiedenen Variantenpreisen
                   if bike.price_varies
                     assign price_text = 'ab ' | append: price_text
                   endif
-                  assign price_note = 'Gesamtpreis inkl. MwSt., Transport und Aufbau'
+                  assign fee_text = bike.metafields.bike.transportpauschale.value | times: 100 | money_without_trailing_zeros
+                  assign price_note = 'inkl. MwSt., zzgl. ' | append: fee_text | append: ' Transport und Aufbau'
+                  if bike.metafields.bike.ab_preis.value
+                    assign price_note = 'UVP ' | append: price_note
+                  endif
                 elsif bike.metafields.bike.ab_preis.value
                   assign price_text = 'ab ' | append: price_text
                 endif

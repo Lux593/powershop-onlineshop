@@ -245,7 +245,7 @@
   font-family: var(--f-head); font-size: 40px; font-weight: 700; line-height: 1;
   letter-spacing: 0.02em;
 }
-/* Hinweis unter dem Preis (Gesamtpreis inkl. Transport und Aufbau): klein, in der Fließschrift */
+/* Hinweis unter dem Preis (UVP, zzgl. Transport und Aufbau): klein, in der Fließschrift */
 .hero__price-note {
   display: block; margin-top: 8px;
   font-family: var(--f-body); font-size: 14px; font-weight: 400; line-height: 1.3; letter-spacing: 0;
