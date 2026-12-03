@@ -29,7 +29,7 @@ Umgesetzt (Theme a671218, Daten am 03.12.):
 - Skript `gesamtpreis.py uvp` (Rückbau), `pauschale_check.py` prüft das Metafeld. Neue Bikes: Preis = UVP, Metafeld setzen,
   Preis-Hinweis `hdmodel.PREIS_HINWEIS_UVP`.
 
-Der Abschnitt darunter beschreibt den Gesamtpreis-Stand, der von etwa 18 bis 20 Uhr live war.
+Der Abschnitt darunter beschreibt den Gesamtpreis-Stand, der am 03.12. kurz live war.
 
 ## Stand: umgesetzt am 03.12.2026 (überholt, siehe oben)
 
